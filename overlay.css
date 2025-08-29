@@ -1,0 +1,221 @@
+/* overlay.css */
+/* This file contains all the styling to make our overlay look beautiful and professional */
+
+/* ============================================================================
+   RESET AND BASE STYLES - SET UP THE FOUNDATION
+   ============================================================================ */
+/* Reset all elements to use border-box sizing (includes padding in width/height) */
+* { 
+  box-sizing: border-box; 
+  /* Use modern system fonts that look good on all devices */
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, Noto Sans, 'Helvetica Neue', sans-serif; 
+}
+
+/* Remove default margins and padding, set background and text colors */
+html, body { 
+  margin: 0; 
+  padding: 0; 
+  background: #fff !important; /* Force white background */
+  color: #111; /* Dark gray text for good readability */
+  
+  /* Make text look crisp and smooth on all devices */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  
+  /* Force background rendering to prevent transparency issues */
+  background-color: #ffffff !important;
+  background-image: none !important;
+}
+
+/* ============================================================================
+   HEADER SECTION - TITLE AND CLOSE BUTTON
+   ============================================================================ */
+header {
+  /* Arrange title and close button side by side */
+  display: flex; 
+  align-items: center; 
+  justify-content: space-between;
+  
+  /* Add padding and visual separation */
+  padding: 10px 12px; 
+  border-bottom: 1px solid #eee; /* Light gray line below header */
+  background: #fafafa; /* Very light gray background */
+  
+  /* Rounded top corners to match the overlay shape */
+  border-top-left-radius: 12px; 
+  border-top-right-radius: 12px;
+}
+
+/* Main title styling */
+.title { 
+  font-weight: 700; /* Bold text */
+}
+
+/* Close button (X) styling */
+#closeBtn { 
+  border: none; /* No border */
+  background: transparent; /* Transparent background */
+  font-size: 18px; /* Large X symbol */
+  cursor: pointer; /* Hand cursor on hover */
+}
+
+/* ============================================================================
+   INFORMATION SECTION - PAGE DETAILS
+   ============================================================================ */
+.info { 
+  padding: 10px 12px; /* Space around the content */
+  font-size: 12px; /* Small text for details */
+  line-height: 1.5; /* Good spacing between lines */
+}
+
+/* Labels for URL, domain, HTTPS */
+.label { 
+  color: #666; /* Medium gray for labels */
+  margin-right: 6px; /* Space between label and value */
+}
+
+/* ============================================================================
+   CONTROLS SECTION - BUTTONS AND PERMISSION MANAGEMENT
+   ============================================================================ */
+.controls { 
+  padding: 10px 12px; /* Space around buttons */
+  border-top: 1px solid #f3f3f3; /* Light line above */
+  border-bottom: 1px solid #f3f3f3; /* Light line below */
+}
+
+/* ============================================================================
+   BUTTON STYLES - MAKE BUTTONS LOOK GOOD AND RESPONSIVE
+   ============================================================================ */
+button { 
+  padding: 8px 10px; /* Space inside buttons */
+  border-radius: 8px; /* Rounded corners */
+  border: 1px solid #ddd; /* Light gray border */
+  cursor: pointer; /* Hand cursor on hover */
+  transition: all 0.2s ease; /* Smooth animations */
+}
+
+/* Hover effect - buttons lift up slightly and get a shadow */
+button:hover:not(:disabled) {
+  transform: translateY(-1px); /* Move up by 1 pixel */
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* Subtle shadow */
+}
+
+/* Primary button (main action) - black background */
+button.primary { 
+  background: #111; /* Dark background */
+  color: #fff; /* White text */
+  border-color: #111; /* Dark border */
+}
+
+/* Danger button (destructive action) - red text */
+button.danger { 
+  background: #fff; /* White background */
+  color: #b00020; /* Red text */
+  border-color: #b00020; /* Red border */
+}
+
+/* Ghost button (secondary action) - outlined style */
+button.ghost { 
+  background: #fff; /* White background */
+  color: #111; /* Dark text */
+  border-color: #ccc; /* Light gray border */
+}
+
+/* Disabled button - faded out and no hover effects */
+button:disabled { 
+  opacity: 0.5; /* Make it look disabled */
+  cursor: not-allowed; /* Show it's not clickable */
+  transform: none; /* No hover animation */
+  box-shadow: none; /* No hover shadow */
+}
+
+/* ============================================================================
+   STATUS AND UTILITY ELEMENTS - MESSAGES AND BADGES
+   ============================================================================ */
+/* Explanatory text below buttons */
+.note { 
+  margin-top: 6px; /* Space above the note */
+  color: #666; /* Medium gray text */
+  font-size: 12px; /* Small text */
+}
+
+/* Status message area */
+.status { 
+  margin-top: 8px; /* Space above status */
+  font-size: 12px; /* Small text */
+  min-height: 16px; /* Minimum height so layout doesn't jump */
+}
+
+/* LIVE badge - shows when cookies are updating in real-time */
+.badge { 
+  font-size: 10px; /* Very small text */
+  border: 1px solid #0a0; /* Green border */
+  color: #0a0; /* Green text */
+  padding: 2px 6px; /* Small padding */
+  border-radius: 999px; /* Perfect circle */
+}
+
+/* Utility class to hide elements */
+.hidden { 
+  display: none; /* Completely hide the element */
+}
+
+/* ============================================================================
+   COOKIES SECTION - LIST OF COOKIES
+   ============================================================================ */
+.cookies { 
+  padding: 8px 12px; /* Space around cookie list */
+  height: 270px; /* Fixed height for consistent layout */
+  overflow: auto; /* Scroll if there are many cookies */
+}
+
+/* Header for cookies section */
+.cookies-header { 
+  display: flex; /* Arrange title and badge side by side */
+  align-items: center; 
+  justify-content: space-between; 
+  margin-bottom: 6px; /* Space below header */
+}
+
+/* Container for the list of cookies */
+.cookie-list { 
+  /* Use monospace font for cookie data (easier to read) */
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace; 
+  font-size: 12px; /* Small text to fit more content */
+}
+
+/* Individual cookie item */
+.cookie-item { 
+  padding: 8px; /* Space inside each cookie box */
+  border: 1px solid #eee; /* Light border around each cookie */
+  border-radius: 8px; /* Rounded corners */
+  margin-bottom: 6px; /* Space between cookies */
+  background: #fafafa; /* Very light gray background */
+  word-break: break-word; /* Break long words */
+  overflow-wrap: anywhere; /* Wrap text anywhere if needed */
+  transition: background-color 0.2s ease; /* Smooth background color changes */
+}
+
+/* Hover effect on cookie items */
+.cookie-item:hover {
+  background: #f0f0f0; /* Slightly darker background on hover */
+}
+
+/* Cookie name - make it stand out */
+.cookie-name { 
+  font-weight: 700; /* Bold text */
+}
+
+/* Cookie metadata (domain, path, security info) */
+.cookie-meta { 
+  color: #666; /* Medium gray text */
+  font-size: 11px; /* Very small text */
+  margin-top: 4px; /* Space above each metadata line */
+  white-space: pre-wrap; /* Preserve line breaks */
+}
+
+/* Empty state - when no cookies are loaded */
+.empty { 
+  color: #666; /* Medium gray text */
+  font-style: italic; /* Italic text */
+}

@@ -1,0 +1,82 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8"/>
+    <!-- Content Security Policy - prevents malicious code from running -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline';">
+    <title>Cookie Watch Overlay</title>
+    <!-- Link to our CSS file for styling -->
+    <link rel="stylesheet" href="overlay.css">
+  </head>
+  <body>
+    <!-- ============================================================================
+         HEADER SECTION - TITLE AND CLOSE BUTTON
+         ============================================================================ -->
+    <header>
+      <!-- Main title of the overlay -->
+      <div class="title">Cookie Watch</div>
+      <!-- Close button - sends message to parent page to hide this overlay -->
+      <button id="closeBtn" title="Close">×</button>
+    </header>
+
+    <!-- ============================================================================
+         PAGE INFORMATION SECTION - SHOWS CURRENT WEBSITE DETAILS
+         ============================================================================ -->
+    <section class="info">
+      <!-- Display the full URL of the current page -->
+      <div><span class="label">URL:</span> <span id="urlValue"></span></div>
+      <!-- Display the domain name (e.g., "google.com") -->
+      <div><span class="label">Domain:</span> <span id="domainValue"></span></div>
+      <!-- Show whether the page uses HTTPS (secure) or HTTP (not secure) -->
+      <div><span class="label">HTTPS:</span> <span id="httpsValue"></span></div>
+    </section>
+
+    <!-- ============================================================================
+         CONTROL SECTION - MAIN BUTTONS AND PERMISSION MANAGEMENT
+         ============================================================================ -->
+    <section class="controls">
+      <!-- Main button - changes based on permission status:
+           - "Grant Cookie Access" (when no permission)
+           - "Show Cookies" (when permission granted)
+           - "Access Denied" (when permission denied) -->
+      <button id="cookieBtn" class="primary">Grant Cookie Access</button>
+      
+      <!-- Try Again button - appears when permission is denied -->
+      <button id="tryAgainBtn" class="ghost hidden" title="Request permission again">Try Again</button>
+      
+      <!-- Explanatory text that changes based on current state -->
+      <div id="grantNote" class="note">We only request access for this domain, when you ask.</div>
+      
+      <!-- Status message area - shows success/error messages -->
+      <div id="status" class="status"></div>
+      
+      <!-- Bonus row - extra buttons that only appear after permission is granted -->
+      <div id="bonusRow" class="bonus hidden">
+        <!-- Button to remove our permission to access cookies -->
+        <button id="revokeBtn" class="ghost">Revoke Permission</button>
+        <!-- Button to delete all cookies for the current domain -->
+        <button id="clearBtn" class="danger">Clear All Cookies</button>
+      </div>
+    </section>
+
+    <!-- ============================================================================
+         COOKIES SECTION - DISPLAYS THE LIST OF COOKIES
+         ============================================================================ -->
+    <section class="cookies">
+      <!-- Header with title and live update badge -->
+      <div class="cookies-header">
+        <div>Cookies</div>
+        <!-- LIVE badge - shows when cookies are being displayed and updated in real-time -->
+        <div id="liveBadge" class="badge hidden">LIVE</div>
+      </div>
+      <!-- Container for the list of cookies - shows "No cookies loaded yet" initially -->
+      <div id="cookieList" class="cookie-list empty">No cookies loaded yet.</div>
+    </section>
+
+    <!-- ============================================================================
+         JAVASCRIPT - LOADS OUR OVERLAY LOGIC
+         ============================================================================ -->
+    <!-- This script handles all the button clicks, permission requests, and cookie display -->
+    <script src="overlay.js"></script>
+  </body>
+</html>
